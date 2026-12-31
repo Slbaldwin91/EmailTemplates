@@ -1,0 +1,207 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<data-set>
+  <relations format-version="4" relations-version="20240401" main-table="Notification" file-name="(Name)">
+    <link from="NotificationReport (NotificationID)" to="Notification (NotificationID)" />
+    <link from="NotificationReportParameter (ReportID)" to="NotificationReport (ReportID)" />
+    <link from="NotificationSchedule (NotificationID)" to="Notification (NotificationID)" />
+    <link from="AUSchedule (ScheduleID)" to="NotificationSchedule (ScheduleID)" />
+  </relations>
+  <layout>
+    <table name="Notification">
+      <table name="NotificationReport" uplink="(NotificationID) = (NotificationID)">
+        <table name="NotificationReportParameter" uplink="(ReportID) = (ReportID)" />
+      </table>
+      <table name="NotificationSchedule" uplink="(NotificationID) = (NotificationID)">
+        <table name="AUSchedule" uplink="(ScheduleID) = (ScheduleID)" />
+      </table>
+    </table>
+  </layout>
+  <data>
+    <Notification>
+      <row NotificationID="15" Name="ShipmentConfirmationNotification" NFrom="20" NTo="((Shipping_Contact.Email));" Subject="Your Fedco ((OrderList.SiteID.Descr)) order #((OrderList.OrderNbr.CustomerOrderNbr))-((OrderList.OrderNbr.OrderNbr)) has been shipped" ScreenID="SO302000" NoteID="5d55dafb-5067-41cb-8417-9248258f2e8b" ContactID="((Shipping_Contact.IsDefaultContact))" AttachActivity="0" Type="AE   ">
+        <column name="Body"><![CDATA[<HTML><head><style>/* RTE style begin */.rich ol, .rich ul { margin-top: 0px; margin-bottom: 0px;}
+.rich .imgbrdr {
+	border: solid 1px;
+}
+.richIcon {
+	display: inline-block;
+	background-image: url(Images/sprite_main5.png);
+	background-repeat: no-repeat;
+	width: 15px;
+}
+.richAttach {
+	background-position: -2px -122px;
+}
+.richImg {
+	background-position: -2px -1120px;
+}
+.richScreen {
+	background-position: -24px -1032px;
+}
+.richArticle {
+	background-position: -24px -1054px;
+}
+
+/* Correct box */
+.rich .GrayBox {
+	border: solid 1px #CCCCCC;
+	background-color: #F9F9F9;
+	padding: 4px;
+	/*margin: 4px;*/
+	width: 98%;
+}
+.rich .hintcell
+{
+	height: 36px;
+	width: 32px;
+	vertical-align: middle;
+}
+
+.rich .warncell
+{
+	height: 36px;
+	width: 32px;
+	vertical-align: middle;
+}
+
+.rich .boxcontent{ width: 100% }
+.rich pre { font-size:1.3em }
+
+.rich iframe{
+	border: none;
+}
+.rich iframe.iframeBorder, .rich img.iframeBorder {
+	border: solid black 1px;
+}
+
+.rtetable > tbody > tr > td, .rtetable > tr > td { white-space: nowrap }
+.rtetable > tbody > tr:first-child > td, .rtetable > tr:first-child > td { background-color: silver }
+
+
+.rich pre.source-highlighted {background-color: #F0F0FF;}
+.rich pre.source-highlighted .nu, .rich .sourcetable .nu { color: brown; }
+.rich pre.source-highlighted .kw, .rich .sourcetable .kw { color: blue; }
+.rich pre.source-highlighted .cmt, .rich .sourcetable .cmt { color: green; }
+.rich pre.source-highlighted .sl, .rich .sourcetable .sl { color: brown; }
+.rich pre.source-highlighted .br, .rich .sourcetable .br {color: darkgreen; }
+
+.rich pre.source-highlighted .add, .rich .sourcetable .add { background: palegreen; }
+.rich pre.source-highlighted .del, .rich .sourcetable .del { background: pink; }
+
+.rich table, .rich tr, .rich td, .rich img, .rich iframe {
+	cursor: default;
+}
+.layout .rtecell {
+	vertical-align: top;
+	font-size: small;
+}
+.rtetable > tbody > tr > td, .rtetable > tr > td { vertical-align: top; }
+
+.rich p{
+	margin:0px 5px 0px 0px;
+}
+.rich .align-center{
+	text-align: center;
+}
+.rich .align-right{
+	text-align: right;
+}
+.rich .align-left{
+	text-align: left;
+}
+.rich li[style*='text-align: center'], .rich li[style*='text-align: right'] {
+list-style-position: inside;
+}
+
+.rtetable { empty-cells: show; border: solid 1px black; border-collapse:collapse; }
+.rtetable > tbody > tr > td, .rtetable > tr > td { border: solid 1px black; height: 1.5em; min-width: 20px;  padding: 0px 5px }
+.rich table {font-family: arial; font-size: small}
+.rich blockquote.shift {
+	margin-right: 0px;margin-top: 0px; margin-bottom: 0px;
+}
+.rich img[data-expand] {
+	display: block;
+}
+.rich p, .rich p.richp  {font-family: arial; font-size: small}
+.rich blockquote.shift h1, .rich blockquote.shift h2, .rich blockquote.shift h3, .rich blockquote.shift h4, .rich blockquote.shift h5, .rich blockquote.shift h6 {
+    margin-top: 0px;
+}
+.rich, .rich * {
+    word-wrap: break-word;
+}
+
+
+
+.sourcetable {background-color: #F0F0FF; font-family: monospace; width: 100%}
+.sourcetable tr {
+	margin: 0px;
+	padding: 0px;
+}
+.sourcetable td {
+	margin: 0px;
+	padding: 0px;
+	white-space: nowrap;
+}
+.sourcetable > tbody > tr > td:first-child, .sourcetable > tr > td:first-child
+{
+	width:1px;
+}
+
+.filelist {
+	/*display:inline-block;*/ padding: 5px;
+}
+
+.rich .toc {
+	/*display:inline-block;*/ padding: 5px;
+}
+.rich .toc .header,.rich  .wikilist .header,.rich  .filelist .header {
+	font-size: 1.7em;
+}
+.rich .toc li,.rich  .filelist li {
+	margin: 5px 0px;
+}
+.rich .wikilist div {
+	margin: 10px;
+}
+
+.rich .layout {min-height: 2.5em; display:table; width:100%; border-spacing:5px; table-layout:fixed; empty-cells: show;}
+.rich .layout .rtecell {display:table-cell; height: 2.5em}
+.rich .layout .rteside {width: 25%}
+
+/*
+.rtetable {
+	border-collapse:collapse;
+}
+.rtetable > tbody > tr > td, .rtetable > tr > td {
+	border: 1px solid #ddd;
+	padding: 7px 10px;
+	vertical-align: top;
+	text-align: left;
+}*/
+.rich blockquote.realbq {
+	border-left-color: lightblue;
+	border-left-width: 1px;
+	border-left-style: solid;
+	margin-top: 0px;
+	margin-bottom: 0px;
+	padding-left: 5px;
+}
+.rich body {font-family: arial; font-size: small}
+
+.rich .GrayBox {
+	margin-left: 8px;
+}
+
+.rich .sourcetable { font-size:1.3em;}
+
+
+/* RTE style end */</style></head><body style="margin: 0px; padding: 0px; font-family: arial; font-size: small;" spellcheck="true" class="rich" data-new-gr-c-s-check-loaded="14.1189.0" data-gr-ext-installed="" data-new-gr-c-s-loaded="14.1189.0" >Dear <span data-field="yes">((OrderList.OrderNbr.ContactID.DisplayName)),<br></span><br><p class="richp" sugg="true">Thank you for supporting Fedco Seeds! Your Fedco <span data-field="yes">((Document.SiteID.SiteCD))</span> order #<span data-field="yes">((OrderList.OrderNbr.CustomerOrderNbr))</span>-<span data-field="yes">((OrderList.OrderNbr.OrderNbr))</span> has been shipped.</p><p class="richp" sugg="true"><br></p><p style="font-family: arial;">Orders may ship from multiple warehouses. 
+To see the items contained in this shipment please open the attached 
+shipment confirmation. <br></p><p class="richp" sugg="true"></p><p class="richp" sugg="true"><br></p><p class="richp" sugg="true">Back ordered items in the column "Qty. B/O" of the shipment confirmation will ship when the item becomes available.</p><div><br></div><div><b>Shipment method: </b><b><span data-field="yes">((Document.ShipVia.Description))<br></span></b><b>Tracking number:&nbsp;<span data-field="yes">((Packages.TrackNumber))</span> <br></b><span><b><span data-field="yes">This is the text of the URL ((Packages.TrackUrl))</span></b></span></div><div><span></span></div><div><span><b><span data-field="yes"><a href="((Packages.TrackUrl))" target="_blank">This is supposed to be the link to the easypost tracking</a></span></b></span></div><div><span>If you have any questions, please don’t hesitate to contact us at </span><a href="http://questions@fedcoseeds.com" target="_blank">questions@fedcoseeds.com</a>.</div><div><br></div><p class="richp" sugg="true">Thank you for choosing Fedco, a worker and member owned cooperative since 1978.</p><p class="richp" sugg="true"><br></p><p class="richp" sugg="true"><a href="https://www.facebook.com/FedcoSeeds/" target="_blank" style="color: rgb(0, 0, 255);"><font face="tahoma, sans-serif"><img src="https://ci3.googleusercontent.com/mail-sig/AIorK4zbjUugOoQBUTeONd-1j-MOF92wzMpj0Awr_5eIv51cRrFpDRj4AJHCqxh4J419NOWruXx1FvHPe1ID" width="200" height="72"></font></a></p><br><br><p class="richp" sugg="true"></p><grammarly-desktop-integration data-grammarly-shadow-root="true"></grammarly-desktop-integration></body></HTML>]]></column>
+        <NotificationReport ReportID="c80d3bec-888d-4d26-8bb4-390123927a40" ScreenID="SO642000" Format="0" Embedded="0" DataToPass="0">
+          <NotificationReportParameter Name="ShipmentNbr" Value="Document_ShipmentNbr" FromSchema="0" />
+        </NotificationReport>
+      </row>
+    </Notification>
+  </data>
+</data-set>
